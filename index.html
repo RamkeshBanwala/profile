@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Ramkesh Banwala | Senior Full Stack & Cloud Engineer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+    <style>
+        :root {
+            --bg-dark: #050816;
+            --bg-card: rgba(15, 23, 42, 0.9);
+            --bg-chip: rgba(148, 163, 184, 0.18);
+            --accent: #38bdf8;
+            --accent-soft: rgba(56, 189, 248, 0.16);
+            --accent-2: #a855f7;
+            --text-main: #e5e7eb;
+            --text-muted: #9ca3af;
+            --border-soft: rgba(148, 163, 184, 0.35);
+            --shadow-soft: 0 18px 40px rgba(15, 23, 42, 0.85);
+            --radius-xl: 18px;
+            --radius-pill: 999px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Poppins", sans-serif;
+            background:
+                radial-gradient(circle at 0% 0%, rgba(59, 130, 246, .25), transparent 55%),
+                radial-gradient(circle at 100% 0%, rgba(244, 63, 94, .2), transparent 55%),
+                radial-gradient(circle at 50% 100%, rgba(56, 189, 248, .18), transparent 55%),
+                var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.75;
+            min-height: 100vh;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* Layout */
+
+        .wrapper {
+            /* max-width: 1100px; */
+            margin: 0 auto;
+            padding: 16px 20px 40px;
+        }
+
+        /* Glassy card container for the whole page */
+        .shell {
+            background: linear-gradient(135deg, rgba(15, 23, 42, .90), rgba(15, 23, 42, .96));
+            border-radius: 30px;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid rgba(148, 163, 184, .25);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* NAVBAR */
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 24px;
+            border-bottom: 1px solid rgba(148, 163, 184, .2);
+            backdrop-filter: blur(14px);
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: linear-gradient(120deg, rgba(15, 23, 42, .95), rgba(15, 23, 42, .94));
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 2px solid var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 18px;
+            background: radial-gradient(circle at 30% 0%, #22c55e, #0f172a);
+        }
+
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand-text span:first-child {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .brand-text span:last-child {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 18px;
+        }
+
+        .nav-links a {
+            font-size: 13px;
+            color: var(--text-muted);
+            padding: 6px 10px;
+            border-radius: 999px;
+            transition: all 0.2s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #e5e7eb;
+            background: radial-gradient(circle at 0 0, rgba(56, 189, 248, .4), rgba(56, 189, 248, .08));
+        }
+
+        .nav-toggle {
+            display: none;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        /* HERO */
+
+        .hero {
+            display: grid;
+            grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.2fr);
+            gap: 32px;
+            padding: 28px 24px 18px;
+        }
+
+        .hero-main {
+            padding-right: 10px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 4px 10px;
+            border-radius: var(--radius-pill);
+            background: var(--accent-soft);
+            border: 1px solid rgba(56, 189, 248, .3);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #e0f2fe;
+            margin-bottom: 10px;
+        }
+
+        .eyebrow i {
+            font-size: 12px;
+        }
+
+        .hero h1 {
+            font-size: clamp(26px, 3vw, 32px);
+            margin-bottom: 8px;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(120deg, #38bdf8, #a855f7, #22c55e);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 18px;
+        }
+
+        .hero-summary {
+            font-size: 13px;
+            color: #d1d5db;
+            margin-bottom: 20px;
+        }
+
+        .hero-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .tag {
+            font-size: 11px;
+            padding: 4px 10px;
+            border-radius: var(--radius-pill);
+            background: var(--bg-chip);
+            border: 1px solid rgba(148, 163, 184, .28);
+            color: #e5e7eb;
+            white-space: nowrap;
+        }
+
+        .tag i {
+            margin-right: 6px;
+        }
+
+        .hero-cta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .btn {
+            border: none;
+            outline: none;
+            cursor: pointer;
+            font-size: 13px;
+            padding: 9px 18px;
+            border-radius: var(--radius-pill);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+            color: #0b1120;
+            box-shadow: 0 10px 30px rgba(56, 189, 248, .55);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px) scale(1.01);
+            box-shadow: 0 14px 35px rgba(56, 189, 248, .7);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #e5e7eb;
+            border: 1px solid rgba(148, 163, 184, .5);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent);
+            background: rgba(15, 23, 42, .9);
+        }
+
+        .hero-side {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-card {
+            width: 100%;
+            max-width: 600px;
+            border-radius: 26px;
+            background: radial-gradient(circle at 0 0, rgba(56, 189, 248, .35), rgba(15, 23, 42, .98));
+            border: 1px solid rgba(148, 163, 184, .35);
+            padding: 18px 18px 16px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 10% 0%, rgba(248, 250, 252, .1), transparent 55%);
+            pointer-events: none;
+        }
+
+        .hero-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+
+        .hero-card-name {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .hero-card-role {
+            font-size: 13px;
+            color: #bfdbfe;
+        }
+
+        .hero-card-chip {
+            font-size: 12px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            border: 1px solid rgba(129, 140, 248, .7);
+            background: rgba(79, 70, 229, .2);
+            text-transform: uppercase;
+            letter-spacing: .14em;
+        }
+
+        .hero-card-body {
+            font-size: 13px;
+            color: #e5e7eb;
+            margin-bottom: 12px;
+        }
+
+        .hero-card-body strong {
+            color: #e0f2fe;
+        }
+
+        .hero-card-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 14px;
+        }
+
+        .badge {
+            font-size: 10px;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, .78);
+            border: 1px solid rgba(148, 163, 184, .45);
+            color: #e5e7eb;
+            white-space: nowrap;
+        }
+
+        .hero-card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            color: #9ca3af;
+        }
+
+        .hero-card-footer span i {
+            margin-right: 6px;
+        }
+
+        /* Sections */
+
+        section {
+            padding: 14px 24px 22px;
+        }
+
+        section+section {
+            border-top: 1px solid rgba(148, 163, 184, .18);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .section-pill {
+            font-size: 10px;
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, .85);
+            border: 1px solid rgba(148, 163, 184, .35);
+            color: var(--text-muted);
+        }
+
+        /* Skills grid */
+
+        .chip-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .chip-grid .tag {
+            font-size: 11px;
+        }
+
+        /* Two-column info */
+
+        .two-col {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .card {
+            border-radius: var(--radius-xl);
+            background: var(--bg-card);
+            border: 1px solid var(--border-soft);
+            padding: 12px 14px;
+        }
+
+        .card-title {
+            font-size: 17px;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .card-subtitle {
+            font-size: 15px;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .card-meta {
+            font-size: 14px;
+            color: #9ca3af;
+            margin-bottom: 6px;
+        }
+
+        .card ul {
+            list-style: none;
+            font-size: 14px;
+            color: #d1d5db;
+            padding-left: 0;
+        }
+
+        .card ul li {
+            position: relative;
+            padding-left: 14px;
+            margin-bottom: 4px;
+            font-size: 14px;
+        }
+
+        .card ul li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: var(--accent);
+        }
+
+        /* Timeline */
+
+        .timeline {
+            position: relative;
+            padding-left: 18px;
+            margin-top: 4px;
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            left: 4px;
+            top: 2px;
+            bottom: 6px;
+            width: 1px;
+            background: linear-gradient(to bottom, rgba(56, 189, 248, .7), rgba(148, 163, 184, .3));
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 12px;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -2px;
+            top: 4px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #38bdf8, #0f172a);
+            border: 1px solid rgba(56, 189, 248, .9);
+        }
+
+        .timeline-content {
+            background: rgba(15, 23, 42, .95);
+            border-radius: 14px;
+            border: 1px solid rgba(148, 163, 184, .5);
+            padding: 10px 12px;
+            font-size: 14px;
+        }
+
+        .timeline-role {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 2px;
+        }
+
+        .timeline-company {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-bottom: 2px;
+        }
+
+        .timeline-duration {
+            font-size: 14px;
+            color: #9ca3af;
+            margin-bottom: 6px;
+        }
+
+        .timeline-content ul {
+            font-size: 14px;
+        }
+
+        .timeline-content ul li {
+            font-size: 14px;
+        }
+
+        /* Achievements */
+
+        .badge-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .badge-pill {
+            font-size: 11px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            border: 1px solid rgba(56, 189, 248, .6);
+            color: #e0f2fe;
+        }
+
+        /* Contact */
+
+        .contact-grid {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .contact-grid .card {
+            text-align: center;
+            width: 100%;
+            max-width: 520px;
+            margin: 0 auto;
+        }
+
+        .contact-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            font-size: 16px;
+            color: #e5e7eb;
+            margin-bottom: 10px;
+        }
+
+        .contact-row i {
+            font-size: 16px;
+            color: var(--accent);
+            width: 26px;
+            text-align: center;
+        }
+
+        .contact-row span.label {
+            color: var(--text-muted);
+            font-size: 15px;
+        }
+
+        .contact-cta {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 14px;
+        }
+
+        .social-links {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            font-size: 15px;
+            align-items: center;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: #e5e7eb;
+            font-size: 15px;
+        }
+
+        .social-links a i {
+            color: #38bdf8;
+        }
+
+        /* Back to top */
+
+        .back-to-top {
+            position: fixed;
+            right: 26px;
+            bottom: 26px;
+            width: 38px;
+            height: 38px;
+            border-radius: 999px;
+            border: 1px solid rgba(148, 163, 184, .5);
+            background: rgba(15, 23, 42, .95);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(8px);
+            transition: all 0.25s ease;
+            z-index: 30;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+
+        .back-to-top i {
+            color: var(--accent);
+        }
+
+        /* Fade-in animation for sections */
+
+        .fade-section {
+            opacity: 0;
+            transform: translateY(12px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+
+        @media (max-width: 860px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-main {
+                padding-right: 0;
+            }
+
+            .hero-side {
+                order: -1;
+            }
+        }
+
+        @media (max-width: 720px) {
+            .nav {
+                padding-inline: 16px;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 58px;
+                right: 14px;
+                flex-direction: column;
+                background: rgba(15, 23, 42, .98);
+                border-radius: 18px;
+                border: 1px solid rgba(148, 163, 184, .55);
+                padding: 10px 12px;
+                display: none;
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .nav-toggle {
+                display: block;
+            }
+
+            .hero,
+            section {
+                padding-inline: 16px;
+            }
+
+            .two-col {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-cta {
+                flex-direction: column;
+            }
+
+            .hero-card {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrapper">
+        <div class="shell">
+
+            <!-- NAVBAR -->
+            <header class="nav">
+                <div class="brand">
+                    <div class="brand-avatar">RB</div>
+                    <div class="brand-text">
+                        <span>Ramkesh Banwala</span>
+                        <span>Senior Full Stack · Cloud · AI</span>
+                    </div>
+                </div>
+                <nav class="nav-links">
+                    <a href="#about" class="active">About</a>
+                    <a href="#skills">Skills</a>
+                    <a href="#ai">AI Projects</a>
+                    <a href="#experience">Experience</a>
+                    <a href="#tools">Tools</a>
+                    <a href="#achievements">Achievements</a>
+                    <a href="#contact">Contact</a>
+                </nav>
+                <div class="nav-toggle"><i class="fa-solid fa-bars"></i></div>
+            </header>
+
+            <!-- HERO -->
+            <section class="hero fade-section" id="about">
+                <div class="hero-main">
+                    <div class="eyebrow">
+                        <i class="fa-solid fa-bolt"></i>
+                        Software Development Lead • 13+ Years
+                    </div>
+                    <h1>
+                        Building <span>cloud-native, enterprise-grade</span> solutions with Microsoft & modern web tech.
+                    </h1>
+                    <p class="hero-subtitle">
+                        Software Development Lead | Microsoft Technologies | Cloud & Microservices Engineering
+                    </p>
+                    <p class="hero-summary">
+                        Hands-on engineer with 13+ years in designing, developing, and delivering enterprise-grade,
+                        cloud-native applications using .NET, Angular, and Azure/AWS. Experienced in leading teams,
+                        driving architecture modernization, and executing microservices & cloud transformation
+                        initiatives aligned with business outcomes.
+                    </p>
+
+                    <div class="hero-tags">
+                        <div class="tag"><i class="fa-solid fa-cloud"></i>Cloud-Native Apps</div>
+                        <div class="tag"><i class="fa-solid fa-diagram-project"></i>Microservices & APIs</div>
+                        <div class="tag"><i class="fa-solid fa-users-gear"></i>Team & Delivery Ownership</div>
+                        <div class="tag"><i class="fa-solid fa-brain"></i>Generative AI & LLMs</div>
+                    </div>
+
+                    <div class="hero-cta">
+                        <a href="#contact" class="btn btn-primary">
+                            <i class="fa-solid fa-paper-plane"></i> Hire / Contact Me
+                        </a>
+                        <a href="https://www.linkedin.com/in/ramkesh-banwala" target="_blank" class="btn btn-outline">
+                            <i class="fa-brands fa-linkedin"></i> View LinkedIn Profile
+                        </a>
+                    </div>
+                </div>
+
+                <aside class="hero-side">
+                    <div class="hero-card">
+                        <div class="hero-card-header">
+                            <div>
+                                <div class="hero-card-name">Ramkesh Banwala</div>
+                                <div class="hero-card-role">Senior Full Stack & Cloud Engineer</div>
+                            </div>
+                            <div class="hero-card-chip">13+ Years</div>
+                        </div>
+                        <div class="hero-card-body">
+                            <strong>Architecture • Delivery • Engineering</strong><br />
+                            Modernizing legacy platforms into scalable, cloud-native solutions with
+                            <em>.NET Core, Angular, Microservices, and Azure/AWS.</em>
+                        </div>
+                        <div class="hero-card-badges">
+                            <span class="badge">.NET Core · Web API</span>
+                            <span class="badge">Angular</span>
+                            <span class="badge">Azure & AWS</span>
+                            <span class="badge">Microservices</span>
+                            <span class="badge">Generative AI</span>
+                        </div>
+                        <div class="hero-card-footer">
+                            <span><i class="fa-solid fa-location-dot"></i>Gurgaon, India</span>
+                            <span><i class="fa-regular fa-clock"></i>Open to global roles</span>
+                        </div>
+                    </div>
+                </aside>
+            </section>
+
+            <!-- SKILLS / CORE COMPETENCIES -->
+            <section id="skills" class="fade-section">
+                <div class="section-header">
+                    <h2 class="section-title">Core Competencies</h2>
+                    <span class="section-pill">What I bring to the table</span>
+                </div>
+
+                <div class="chip-grid">
+                    <span class="tag">DevOps · CI/CD · Azure DevOps</span>
+                    <span class="tag">Agile Delivery · Scrum · Jira · ADO</span>
+                    <span class="tag">.NET Core · ASP.NET MVC · Web API · C#</span>
+                    <span class="tag">Entity Framework · Dapper</span>
+                    <span class="tag">Angular (2+) · JavaScript · jQuery · AJAX</span>
+                    <span class="tag">Microservices · RESTful APIs · TDD</span>
+                    <span class="tag">SQL Server · DynamoDB · Cosmos DB</span>
+                    <span class="tag">Azure · AWS (S3, Lambda)</span>
+                    <span class="tag">API Integrations (PayTm, InstaMojo, Stripe)</span>
+                    <span class="tag">WCF · Windows Services · Xamarin MAUI</span>
+                    <span class="tag">Java (Spring Boot, JPA)</span>
+                    <span class="tag">Generative AI · LLM Integration · GPT APIs</span>
+                    <span class="tag">GitHub Copilot · CodeX</span>
+                </div>
+            </section>
+
+            <!-- AI & Automation INITIATIVES -->
+            <section id="ai" class="fade-section">
+                <div class="section-header">
+                    <h2 class="section-title">AI & Automation Initiatives</h2>
+                    <span class="section-pill">Practical AI for real business impact</span>
+                </div>
+
+                <div class="two-col">
+                    <div class="card">
+                        <div class="card-title">Generative AI Voice Query Engine</div>
+                        <div class="card-subtitle">Voice-driven data access for business users</div>
+                        <div class="card-meta">Python · Speech Recognition · Natural Language to SQL · Ollama</div>
+                        <ul>
+                            <li>
+                                Built a solution that accepts voice commands, converts them into SQL queries,
+                                executes against a local DB server, and returns results in real time.
+                            </li>
+                            <li>
+                                Implemented natural language–to–SQL generation to enable non-technical users
+                                to query complex data without writing SQL.
+                            </li>
+                            <li>
+                                Configured a local Ollama server for secure, offline AI inference ensuring
+                                <strong>data privacy</strong> (no external data sharing).
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">Invoice Processing Automation</div>
+                        <div class="card-subtitle">AI-based document understanding for finance operations</div>
+                        <div class="card-meta">AI Document Parsing · REST APIs · Enterprise Integration</div>
+                        <ul>
+                            <li>
+                                Automated extraction of invoice headers and line items using AI-based
+                                document understanding.
+                            </li>
+                            <li>
+                                Pushed transformed data into enterprise systems via REST APIs, reducing
+                                manual effort and errors.
+                            </li>
+                            <li>
+                                Streamlined invoice processing time while improving data accuracy and
+                                auditability.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- EXPERIENCE -->
+            <section id="experience" class="fade-section">
+                <div class="section-header">
+                    <h2 class="section-title">Professional Experience</h2>
+                    <span class="section-pill">13+ years of end-to-end delivery</span>
+                </div>
+
+                <div class="timeline">
+                    <!-- Manager – Protiviti -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-role">Manager – Software Development</div>
+                            <div class="timeline-company">Protiviti Consulting Pvt. Ltd. · Gurgaon, India</div>
+                            <div class="timeline-duration">Jul 2024 – Present</div>
+                            <ul>
+                                <li>
+                                    Working on <strong>eNext Marina</strong> – an end-to-end solution to manage marina
+                                    operations.
+                                </li>
+                                <li>
+                                    Collaborating closely with clients and onshore teams for feature design,
+                                    development,
+                                    and deployment.
+                                </li>
+                                <li>
+                                    Leading developers & QA, ensuring <strong>timely delivery</strong> and high-quality
+                                    releases.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Assistant Manager – Protiviti -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-role">Assistant Manager – Development</div>
+                            <div class="timeline-company">Protiviti Consulting Pvt. Ltd. · Gurgaon, India</div>
+                            <div class="timeline-duration">Jan 2022 – Jun 2024</div>
+                            <ul>
+                                <li>
+                                    Built and managed a <strong>mobile development team</strong> using Xamarin MAUI
+                                    .NET.
+                                </li>
+                                <li>
+                                    Partnered with clients for feature planning, backlog prioritization, and review
+                                    cycles.
+                                </li>
+                                <li>
+                                    Managed offshore coordination and deliveries across multiple projects.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Lead Software Engineer – Protiviti -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-role">Lead Software Engineer</div>
+                            <div class="timeline-company">Protiviti Consulting Pvt. Ltd. · Gurgaon, India</div>
+                            <div class="timeline-duration">Jan 2020 – Jan 2022</div>
+                            <ul>
+                                <li>
+                                    Worked on SOA architecture with test-driven development using JUnit and Mockito.
+                                </li>
+                                <li>
+                                    Delivered customization projects using Angular, MVC, Entity Framework, SQL Server,
+                                    and Web API.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Senior Software Engineer – Protiviti -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-role">Senior Software Engineer</div>
+                            <div class="timeline-company">Protiviti Consulting Pvt. Ltd. · Gurgaon, India</div>
+                            <div class="timeline-duration">Feb 2018 – Jan 2020</div>
+                            <ul>
+                                <li>
+                                    Built GRC software solutions to support audit, compliance, and risk management.
+                                </li>
+                                <li>
+                                    Worked on Angular 9 and Microsoft technologies, including a migration from Knockout
+                                    to Angular.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Intermediate Software Developer – Acuminous -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-role">Intermediate Software Developer</div>
+                            <div class="timeline-company">Acuminous Software Pvt. Ltd. · Gurgaon, India</div>
+                            <div class="timeline-duration">Dec 2015 – Feb 2018</div>
+                            <ul>
+                                <li>
+                                    Acted as team lead on <strong>fleet management solutions</strong> for the self-drive
+                                    domain.
+                                </li>
+                                <li>
+                                    Delivered using AngularJS, Dapper, SQL Server, and multiple third-party API
+                                    integrations
+                                    (PayTm, InstaMojo).
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Software Engineer – eClerx -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-role">Software Engineer</div>
+                            <div class="timeline-company">eClerx Services Pvt. Ltd. · Chandigarh, India</div>
+                            <div class="timeline-duration">Jul 2014 – Dec 2015</div>
+                            <ul>
+                                <li>
+                                    Worked on N-Tier architecture and WCF services.
+                                </li>
+                                <li>
+                                    Built ASP.NET MVC applications powering internal business processes.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Dot Net Developer – Veridic -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-role">Dot Net Developer</div>
+                            <div class="timeline-company">Veridic Technologies Pvt. Ltd. · Panchkula, India</div>
+                            <div class="timeline-duration">Dec 2013 – Jul 2014</div>
+                            <ul>
+                                <li>
+                                    Delivered WCF and ASP.NET MVC projects.
+                                </li>
+                                <li>
+                                    Led code refactoring efforts bringing down <strong>5000+ warnings to &lt;
+                                        100</strong>.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Software Engineer – Online24x7 -->
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-role">Software Engineer</div>
+                            <div class="timeline-company">Online24x7 India Pvt. Ltd. · Gurgaon, India</div>
+                            <div class="timeline-duration">Jan 2012 – Dec 2013</div>
+                            <ul>
+                                <li>
+                                    Built Learning Management ERP systems for schools and universities.
+                                </li>
+                                <li>
+                                    Worked extensively with ASP.NET, SQL Server, JavaScript, jQuery,
+                                    Windows Services, and Web Services.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TOOLS & TECHNOLOGIES -->
+            <section id="tools" class="fade-section">
+                <div class="section-header">
+                    <h2 class="section-title">Tools & Technologies</h2>
+                    <span class="section-pill">Ecosystem I work in</span>
+                </div>
+
+                <div class="two-col">
+                    <div class="card">
+                        <div class="card-title">Cloud & Architecture</div>
+                        <div class="card-meta">Azure · AWS · Microservices · Event-Driven</div>
+                        <ul>
+                            <li>
+                                Azure: API Management, Functions, App Insights, Key Vault, App Configuration.
+                            </li>
+                            <li>
+                                AWS: API Gateway Management, S3, Lambda Functions.
+                            </li>
+                            <li>
+                                Patterns: Microservices, Event-Driven, Modular Monolith, SOA.
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-title">DevOps, Monitoring & Development</div>
+                        <div class="card-meta">DevOps · Automation · Observability</div>
+                        <ul>
+                            <li>Azure DevOps, Octopus Deploy for CI/CD and release automation.</li>
+                            <li>.NET Core, Web API, Angular, JavaScript for application development.</li>
+                            <li>Azure Monitor, App Insights for end-to-end observability.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ACHIEVEMENTS -->
+            <section id="achievements" class="fade-section">
+                <div class="section-header">
+                    <h2 class="section-title">Achievements & Recognitions</h2>
+                    <span class="section-pill">Impact beyond code</span>
+                </div>
+
+                <div class="badge-list">
+                    <span class="badge-pill">Built & mentored a Xamarin MAUI mobile team at Protiviti</span>
+                    <span class="badge-pill">Delivered multiple client-facing projects on time with positive
+                        feedback</span>
+                    <span class="badge-pill">Aligned cross-functional & offshore teams with client expectations</span>
+                    <span class="badge-pill">Worked across .NET Core, Angular, Java (Spring Boot), and AWS</span>
+                </div>
+            </section>
+
+            <!-- EDUCATION & CONTACT -->
+            <section id="contact" class="fade-section">
+                <div class="section-header">
+                    <h2 class="section-title">Contact</h2>
+                    <span class="section-pill">Let’s build something together</span>
+                </div>
+
+                <div class="contact-grid">
+                    <div class="card">
+                        <div class="card-title">Contact Details</div>
+                        <div class="contact-row">
+                            <i class="fa-solid fa-envelope"></i>
+                            <span class="label">Email</span>
+                            <a href="mailto:rbsummy7@gmail.com">rbsummy7@gmail.com</a>
+                        </div>
+                        <div class="contact-row">
+                            <i class="fa-solid fa-phone"></i>
+                            <span class="label">Phone</span>
+                            <a href="tel:+919653539411">+91-9653539411</a>
+                        </div>
+                        <div class="contact-row">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span class="label">Location</span>
+                            <span>Gurgaon, India</span>
+                        </div>
+
+                        <div style="margin-top: 10px;">
+                            <div class="card-title" style="font-size: 12px; margin-bottom: 6px;">Online</div>
+                            <div class="social-links">
+                                <a href="https://www.linkedin.com/in/ramkesh-banwala" target="_blank">
+                                    <i class="fa-brands fa-linkedin"></i>
+                                    <span>linkedin.com/in/ramkesh-banwala</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="contact-cta">
+                    I collaborate with product owners, architects, and engineering teams to modernize platforms,
+                    adopt cloud-native patterns, and deliver high-quality software at scale.
+                    If you're looking for someone who can own delivery <em>and</em> dive deep into code,
+                    we should talk.
+                </p>
+            </section>
+
+        </div>
+    </div>
+
+    <!-- Back to top button -->
+    <div class="back-to-top" id="backToTop">
+        <i class="fa-solid fa-arrow-up"></i>
+    </div>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        $(function () {
+            // Smooth scroll for nav links
+            $(".nav-links a").on("click", function (e) {
+                var target = $(this).attr("href");
+                if (target.startsWith("#")) {
+                    e.preventDefault();
+                    $("html, body").animate({
+                        scrollTop: $(target).offset().top - 70
+                    }, 600);
+                }
+            });
+
+            // Mark active nav item on scroll
+            var sections = $("section");
+            var navLinks = $(".nav-links a");
+
+            function setActiveNav() {
+                var scrollPos = $(document).scrollTop();
+                sections.each(function () {
+                    var top = $(this).offset().top - 90;
+                    var bottom = top + $(this).outerHeight();
+                    if (scrollPos >= top && scrollPos <= bottom) {
+                        var id = $(this).attr("id");
+                        navLinks.removeClass("active");
+                        $('.nav-links a[href="#' + id + '"]').addClass("active");
+                    }
+                });
+            }
+
+            // Fade-in sections on scroll
+            function revealSections() {
+                $(".fade-section").each(function () {
+                    var elementTop = $(this).offset().top;
+                    var scrollTop = $(window).scrollTop();
+                    var windowHeight = $(window).height();
+
+                    if (scrollTop + windowHeight - 100 > elementTop) {
+                        $(this).addClass("visible");
+                    }
+                });
+            }
+
+            // Back to top button behavior
+            var backToTop = $("#backToTop");
+            function toggleBackToTop() {
+                if ($(window).scrollTop() > 260) {
+                    backToTop.addClass("visible");
+                } else {
+                    backToTop.removeClass("visible");
+                }
+            }
+            backToTop.on("click", function () {
+                $("html, body").animate({ scrollTop: 0 }, 600);
+            });
+
+            // Mobile nav toggle
+            $(".nav-toggle").on("click", function () {
+                $(".nav-links").toggleClass("open");
+            });
+            $(".nav-links a").on("click", function () {
+                $(".nav-links").removeClass("open");
+            });
+
+            // Initial run
+            revealSections();
+            setActiveNav();
+            toggleBackToTop();
+
+            // On scroll
+            $(window).on("scroll", function () {
+                revealSections();
+                setActiveNav();
+                toggleBackToTop();
+            });
+        });
+    </script>
+</body>
+
+</html>
